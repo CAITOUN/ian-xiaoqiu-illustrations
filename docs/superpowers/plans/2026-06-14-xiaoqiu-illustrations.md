@@ -349,7 +349,7 @@ $image.Dispose()
 Expected:
 
 ```text
-1456x1086
+1448x1086
 ```
 
 - [ ] **Step 5: Review repository state**
