@@ -12,3 +12,7 @@ dist/
 
 # Logs
 *.log
+
+# Local Superpowers workspaces
+.superpowers/
+.worktrees/
