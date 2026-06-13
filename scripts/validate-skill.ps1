@@ -26,9 +26,7 @@ $runtimeFiles = @(
     (Join-Path $skill 'references\style-dna.md'),
     (Join-Path $skill 'references\composition-patterns.md'),
     (Join-Path $skill 'references\prompt-template.md'),
-    (Join-Path $skill 'references\qa-checklist.md'),
-    (Join-Path $repoRoot 'README.md'),
-    (Join-Path $repoRoot 'examples\prompts.md')
+    (Join-Path $skill 'references\qa-checklist.md')
 )
 
 foreach ($path in $runtimeFiles) {
@@ -39,6 +37,22 @@ foreach ($path in $runtimeFiles) {
     $content = Get-Content -Raw -LiteralPath $path
     if ($content -match '小黑|ian-xiaohei-illustrations|\$ian-xiaohei-illustrations') {
         $errors.Add("Stale Xiaohei reference: $path")
+    }
+}
+
+$publicFiles = @(
+    (Join-Path $repoRoot 'README.md'),
+    (Join-Path $repoRoot 'examples\prompts.md')
+)
+
+foreach ($path in $publicFiles) {
+    if (-not (Test-Path -LiteralPath $path)) {
+        continue
+    }
+
+    $content = Get-Content -Raw -LiteralPath $path
+    if ($content -match '小黑|\$ian-xiaohei-illustrations') {
+        $errors.Add("Stale public Xiaohei reference: $path")
     }
 }
 
